@@ -1,6 +1,6 @@
 import { places } from './campus-layout.js';
-import { createPlanMap } from './plan-map.js?v=0.3.0';
-import { searchPlaces } from './place-search.js?v=0.3.0';
+import { createPlanMap } from './plan-map.js?v=0.3.1';
+import { searchPlaces } from './place-search.js?v=0.3.1';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
@@ -45,7 +45,7 @@ async function ensureScene() {
   if (scene || sceneUnavailable) return scene;
   if (!scenePromise) scenePromise = (async () => {
     try {
-      const module = await import('./map-3d.js?v=0.3.0');
+      const module = await import('./map-3d.js?v=0.3.1');
       scene = module.createScene(sceneHost, {
         onSelect: place => selectPlace(place, 'map'),
         onMove: stopTour,

@@ -53,33 +53,14 @@ export function buildCampus(campus, renderer) {
     ctx.stroke();
   }
   ctx.save();
-  polygon(layout.boundary, '#abcd87', '#eaf1d8', 6);
+  polygon(layout.boundary, '#bfd6b4', '#eaf1d8', 6);
   ctx.clip();
-  polygon(
-    [
-      [161, 44],
-      [708, 43],
-      [604, 161],
-      [474, 241],
-      [340, 307],
-      [371, 389],
-      [590, 406],
-      [651, 392],
-      [646, 537],
-      [672, 594],
-      [494, 598],
-      [487, 735],
-      [568, 783],
-      [188, 826],
-    ],
-    '#8bb173',
-  );
-  for (let i = 0; i < 15000; i++) {
+  for (let i = 0; i < 6500; i++) {
     const x = 160 + random() * 1400,
       y = 45 + random() * 785;
-    ctx.fillStyle = i % 2 ? '#78a0552a' : '#d2e69735';
+    ctx.fillStyle = i % 2 ? '#718f6418' : '#e1eccf24';
     ctx.beginPath();
-    ctx.arc(x, y, 1 + random() * 4, 0, Math.PI * 2);
+    ctx.arc(x, y, 0.7 + random() * 2.4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
@@ -88,12 +69,12 @@ export function buildCampus(campus, renderer) {
     [145, 853],
     [layout.width, 868],
   ];
-  line(outerRoad, 51, '#798d97', false);
+  line(outerRoad, 51, '#586d78', false);
   ctx.setLineDash([12, 12]);
   line(outerRoad, 1.8, '#e8e9df', false);
   ctx.setLineDash([]);
   for (const r of layout.roads) line(r.points, r.width + 6, '#e6ead8');
-  for (const r of layout.roads) line(r.points, r.width, '#667e89');
+  for (const r of layout.roads) line(r.points, r.width, '#5e747d');
   polygon(layout.woods, '#74a36b', '#d5e2bf', 3);
   polygon(layout.lake, '#62b8ad', '#dce2b1', 10);
   polygon(layout.lake, '#47aba9', '#8bc3b1', 2);
@@ -199,20 +180,20 @@ export function buildCampus(campus, renderer) {
     p.fillRect(0, 29, 32, 3);
   });
   roof.map = tile((p) => {
-    p.fillStyle = '#2188ab';
+    p.fillStyle = '#3c91ab';
     p.fillRect(0, 0, 32, 32);
-    p.fillStyle = '#2a9cc1';
+    p.fillStyle = '#4ca5bd';
     p.fillRect(1, 1, 30, 30);
-    p.fillStyle = '#40a6c7';
+    p.fillStyle = '#83c3d1';
     for (let x = 4; x < 31; x += 4) p.fillRect(x, 1, 1, 30);
   });
   const pitchedRoof = material(0xffffff);
   pitchedRoof.map = tile((p) => {
-    p.fillStyle = '#299dc5';
+    p.fillStyle = '#489fba';
     p.fillRect(0, 0, 32, 32);
-    p.fillStyle = '#197fa4';
+    p.fillStyle = '#337f9a';
     p.fillRect(0, 0, 32, 3);
-    p.fillStyle = '#56b8d3';
+    p.fillStyle = '#8bc9d7';
     p.fillRect(0, 3, 32, 2);
   });
   function block(g, [px, py, pw, pd, angle = 0, h = 6], pitched = true) {
@@ -459,32 +440,34 @@ export function buildCampus(campus, renderer) {
       pixels.data[i + 1] > pixels.data[i] * 1.08 && pixels.data[i + 1] > pixels.data[i + 2] * 1.15
     );
   }
-  function hill(x, y) {
-    if (!green(x, y)) return 0;
-    if (x > 220 && x < 620 && y > 60 && y < 790)
-      return (
-        4 * Math.sin(((x - 220) / 400) * Math.PI) ** 2 * Math.sin(((y - 60) / 730) * Math.PI) ** 2
-      );
-    if (inPoly(x, y, layout.woods))
-      return 2 * Math.max(0, 1 - ((x - 1200) / 140) ** 2 - ((y - 440) / 150) ** 2);
-    return 0;
+  function canPlant(x, y) {
+    return (
+      inPoly(x, y, layout.boundary) &&
+      green(x, y) &&
+      !excluded.some((p) => inPoly(x, y, p))
+    );
   }
-  for (let i = 0; i < 13000 && trees.length < 2300; i++) {
+  const woodsBounds = {
+    left: Math.min(...layout.woods.map(([x]) => x)),
+    right: Math.max(...layout.woods.map(([x]) => x)),
+    top: Math.min(...layout.woods.map(([, y]) => y)),
+    bottom: Math.max(...layout.woods.map(([, y]) => y)),
+  };
+  for (let i = 0; i < 18000 && trees.length < 700; i++) {
+    const x = woodsBounds.left + random() * (woodsBounds.right - woodsBounds.left),
+      y = woodsBounds.top + random() * (woodsBounds.bottom - woodsBounds.top);
+    if (!inPoly(x, y, layout.woods) || !canPlant(x, y)) continue;
+    trees.push({ x: X(x), z: Z(y), y: 0, size: 0.9 + random() * 0.6 });
+  }
+  const forestTreeCount = trees.length;
+  for (let i = 0; i < 15000 && trees.length < forestTreeCount + 420; i++) {
     const x = 173 + random() * 1370,
       y = 52 + random() * 763;
-    if (!inPoly(x, y, layout.boundary) || !green(x, y)) continue;
-    const forest = x < 660 || inPoly(x, y, layout.woods);
-    if (!forest && random() > 0.16) continue;
-    if (excluded.some((p) => inPoly(x, y, p))) continue;
-    trees.push({
-      x: X(x),
-      z: Z(y),
-      y: hill(x, y),
-      size: forest ? 0.8 + random() * 0.75 : 0.55 + random() * 0.3,
-    });
+    if (inPoly(x, y, layout.woods) || random() > 0.1 || !canPlant(x, y)) continue;
+    trees.push({ x: X(x), z: Z(y), y: 0, size: 0.5 + random() * 0.35 });
   }
   const crowns = new THREE.InstancedMesh(
-    new THREE.OctahedronGeometry(1, 1),
+    new THREE.IcosahedronGeometry(1, 1),
     material(0xffffff),
     trees.length * 2,
   );
@@ -519,15 +502,8 @@ export function buildCampus(campus, renderer) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const geo = new THREE.PlaneGeometry(layout.width * 0.25, layout.height * 0.25, 164, 88);
+  const geo = new THREE.PlaneGeometry(layout.width * 0.25, layout.height * 0.25);
   geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++)
-    pos.setY(
-      i,
-      hill(pos.getX(i) / 0.25 + layout.width / 2, pos.getZ(i) / 0.25 + layout.height / 2) - 0.08,
-    );
-  geo.computeVertexNormals();
   const base = new THREE.Mesh(
     geo,
     new THREE.MeshStandardMaterial({ map: tex, roughness: 1, alphaTest: 0.5 }),
