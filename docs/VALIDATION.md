@@ -15,7 +15,7 @@
 - 浏览器截图分别保存在 docs/preview.png 与 docs/preview-mobile.png。详细的数据和功能限制见 docs/LIMITATIONS.md。
 - 3D 场景内 39 处地点、78 个建筑单体、2,300 株树均保留。
 - 固定 Chrome 机位、固定 1,040 × 580 画布下，重构前后 Three.js 统计从 769 降至 389 个 draw calls、447,510 降至 203,710 个三角形、389 降至 151 个 geometry。该比较描述单次渲染负载，不代表实机帧率、耗电或用户设备性能。
-- 已核对 GitHub Pages 以 gh-pages 分支根目录作为发布源。公开网址的交互复验和 Pages 提交将在发布后补记。
+- GitHub Pages 使用 gh-pages 分支根目录发布。2026-12-14 的构建状态为 built，公开网址通过桌面、手机和禁用 WebGL 四种浏览器组合，脚本错误、失败请求和控制台错误均为零。发布提交为 0b2e294。
 
 ## 未验证
 
