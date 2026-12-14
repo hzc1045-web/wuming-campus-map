@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildCampus } from './campus-scene.js?v=0.3.0';
+import { buildCampus } from './campus-scene.js?v=0.3.1';
 import { createMapLabels } from './map-labels.js';
 
 export function createScene(host, { onSelect, onMove, onLoss, compass }) {
