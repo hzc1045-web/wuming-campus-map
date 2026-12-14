@@ -1,27 +1,17 @@
 {
   "name": "wuming-campus-map",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Interactive schematic 3D campus map of GXUN Wuming campus.",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server.cjs",
     "open": "node scripts/start.cjs",
     "test": "node --test",
-    "check": "node --check public/app.js && node --check public/campus-layout.js && node --check public/campus-scene.js && node --check server.cjs && node --check scripts/start.cjs",
+    "check": "node --check public/app.js && node --check public/campus-layout.js && node --check public/campus-scene.js && node --check public/map-3d.js && node --check public/map-labels.js && node --check public/place-search.js && node --check public/plan-map.js && node --check server.cjs && node --check scripts/start.cjs",
     "layout": "node scripts/build-layout.mjs"
   },
-  "files": [
-    "public",
-    "scripts",
-    "server.cjs",
-    "README.md",
-    "LICENSE",
-    "THIRD_PARTY_NOTICES.md",
-    "docs"
-  ]
+  "files": ["public", "scripts", "server.cjs", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "docs"]
 }

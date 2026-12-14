@@ -1,78 +1,55 @@
-# 武鸣校区校园地图
+# 武鸣校区地图
 
-一个可旋转、搜索和切换视角的校园地图示意项目，采用 Three.js、原生 HTML/CSS/JavaScript 和 Node.js。源码按 **MIT** 许可证开放，可修改和再分发。
+**先找地点，再看地图。** 输入“19宿”“一教A”“二饭”或学院名，地图会定位对应位置。选中地点可查看图上最近的地点，并复制可直接打开的分享链接。
 
-**在线地图：[打开武鸣校区 3D 导览](https://hzc1045-web.github.io/wuming-campus-map/?v=reference-20260918)**。直接分享这个地址即可，访客无需安装，也不依赖你的电脑开机。
+[打开广西民族大学武鸣校区地图](https://hzc1045-web.github.io/wuming-campus-map/)。在线地图无需安装或保持电脑开机。地图依据 **2026-09-18 校园导览图**绘制，所有楼栋、地形和位置均为示意。
 
-![鸟瞰预览](docs/preview.png)
+![武鸣校区地图桌面版](docs/preview.png)
 
-## 已有功能
+## 先查地点
 
-- 鸟瞰 3D、正上方、二维平面图及 Google 在线卫星对照入口。
-- 根据 2026-09-18 提供的校园导览图重绘，39 个地点、78 个建筑单体、2,300 株实例化林木。
-- 补齐左上方宿舍区与二食堂，调整图文中心、校园湖、中轴广场、环路、田径场和体育馆。
-- 蓝色屋顶、庭院楼群、自然湖岸与紧凑标签；点击或搜索地点后自动靠近查看。
-- 地点搜索、分类筛选、位置服务列表、标签、巡游与缩放。
-- 电脑和手机自适应，Three.js 随包提供。
+打开地图后，可以搜索楼号、地点名、简称、学院名，或按教学、生活、运动、景观和校门筛选。数字楼号整段匹配，例如“1”不会找到 10 号或 19 号宿舍。地点不存在时会明确显示无结果，不会补造缺失楼栋。
 
-## 快速运行
+选中地点后可以切换视角、看附近地点并复制分享链接。分享链接包含地点名称，打开后自动定位。
 
-安装 [Node.js 20 或更新版本](https://nodejs.org/)，然后**完整解压**此文件夹。
+![武鸣校区地图手机端](docs/preview-mobile.png)
 
-Windows：双击根目录 **start.cmd**。它会打开地图；若默认端口被占用，会尝试后续端口。保持启动窗口开启，关闭窗口或按 Ctrl+C 停止服务。
+## 看地图
 
-其他系统，或使用命令行：
+- **平面图**默认开启，可以拖动、缩放、筛选及选择地点，不依赖 WebGL。
+- **鸟瞰 3D**可旋转、聚焦楼栋、调节标签和自动巡游。设备不支持 WebGL 时，地图会保留可用的平面导览。
+- **正上方**可垂直浏览三维楼体，适合熟悉平面位置。
+- 手机上的搜索、分类、地图和地点详情在一个屏幕内可见，底部列表可展开。
 
-```sh
-node server.cjs
-```
+所有界面和模型资源随包提供，无需 API 密钥、npm install 或外部地图瓦片。Google 卫星图作为单独的外部链接打开，不会拿示意图冒充影像。
 
-浏览器打开终端显示的地址，默认是 http://127.0.0.1:8120/ 。也可使用 `npm start`；**不需要 npm install，不需要 API 密钥**。不要直接双击 public/index.html，浏览器模块需要本地 HTTP 服务。
+## 本地运行
 
-需要换端口时，PowerShell 示例：
+使用 Node.js 20 或更新版本，并完整解压本目录。
 
-```powershell
-$env:CAMPUS_PORT = '8121'
-node server.cjs
-```
+Windows 用户双击根目录 start.cmd。其他系统在项目目录运行 npm start。也可以运行 node server.cjs。
 
-macOS/Linux：
+打开终端显示的地址，默认是 http://127.0.0.1:8120/。保持终端窗口开启即可预览，关闭窗口或按 Ctrl+C 停止。
 
-```sh
-CAMPUS_PORT=8121 node server.cjs
-```
+需要换端口时，macOS 或 Linux 运行 CAMPUS_PORT=8121 node server.cjs。在 Windows PowerShell 运行：
 
-## 项目结构
+    $env:CAMPUS_PORT = '8121'
+    node server.cjs
 
-```text
-wuming-campus-map/
-  public/             网页、场景源码、布局示意及 Three.js
-  scripts/start.cjs   打开浏览器的便携启动器
-  test/               Node.js 内置测试
-  docs/               预览、已知限制、验证说明
-  server.cjs          本地服务器与 Google 连接检测
-  start.cmd           Windows 双击入口
-  LICENSE             项目 MIT 许可证
-  THIRD_PARTY_NOTICES.md
-```
+项目通过 GitHub Pages 在线发布，地图文件使用相对路径，可由项目子路径打开。
 
-## 检查与修改
+## 修改和检查
 
-```sh
-npm run check
-npm test
-```
+地点、建筑和校园边界在 public/campus-layout.js。地图视图在 public/plan-map.js 和 public/map-3d.js，地点搜索在 public/place-search.js 与 public/app.js，样式在 public/style.css。
 
-运行时仅使用 Node.js 内置模块，测试也不需要安装依赖。地点、道路和景观配置在 public/campus-layout.js；楼群和场景生成在 public/campus-scene.js；交互在 public/app.js。界面在 public/index.html 和 public/style.css。修改地点后执行 `npm run layout` 同步生成布局索引。贡献说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+运行 npm run check 和 npm test 检查项目。修改布局后运行 npm run layout 生成二维布局图。请保留地点来源与核验状态，不能把示意图称为测绘地图或导航路线。
 
-公开网页由 GitHub Pages 托管，发布源为 gh-pages 分支根目录，内容对应 public/。所有地图资源使用相对路径，支持项目子目录部署。Google 在线影像通过外部入口查看，本地预览保留服务器连接检测。
+## 位置准确性与限制
 
-## Google 地图与准确性
+模型以参考图为基线，未配准 WGS84、未记录实测经纬度或步行路线。建筑高度、地形、宿舍区块与地标坐标均为视觉近似。详情中的最近地点按示意图中心点比较，距离排序不代表步行路径或准确距离。
 
-**本包不是卫星实景模型。** Google 对照入口已接入，但制作环境无法连接 Google，因此实际影像加载及模型与影像的配准尚未完成。学校布局、楼高及地形仍为示意，不用于精确导航。完整限制见 [docs/LIMITATIONS.md](docs/LIMITATIONS.md)。
+没有实时定位、室内地图、精确导航或街景照片。Google 地图使用外部站点，能否访问取决于网络。校园道路、开放时间、学院归属及地点名称请以学校现场信息为准。完整限制见 [docs/LIMITATIONS.md](docs/LIMITATIONS.md)。
 
-原始参考照片和应用截图未纳入开源包，布局对照使用本项目程序绘制的 SVG。Three.js 的 MIT 许可证已保留；Google 在线内容不属于本项目许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+## 许可证
 
-## 分享源码
-
-可以直接分享源码包，或访问 [GitHub 公共仓库](https://github.com/hzc1045-web/wuming-campus-map)。根目录包含 README、许可证和忽略规则。
+源码按 MIT 许可证发布。Three.js 等第三方资源及许可证记录见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。原参考照片和本机配置不包含在开放版本中。
